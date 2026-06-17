@@ -43,6 +43,18 @@ public class RegisterServlet extends HttpServlet {
 		String mobile   = request.getParameter("mobile");
 		String email    = request.getParameter("email");
 
+		// Server side validation
+		if (username == null || username.trim().isEmpty() ||
+		    password == null || password.trim().isEmpty() ||
+		    mobile == null || mobile.trim().isEmpty() ||
+		    email == null || email.trim().isEmpty()) {
+
+		    request.setAttribute("message", "ERROR: All fields are required.");
+		    request.setAttribute("msgType", "error");
+		    request.getRequestDispatcher("RegistrationPage.jsp").forward(request, response);
+		    return;
+		}
+		
 		// Create model object and set values
 		UserForm f1 = new UserForm();
 		// f1 is the object of UserForm..
